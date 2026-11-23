@@ -66,13 +66,19 @@ LLM(Claude)을 이용해 2~8강 내용을 한국어로 다시 풀어 쓴 **동�
 
 위 교재와 마찬가지로 틀린 부분이 있을 수 있습니다.
 
+### 함께 본 참고 자료
+
+| 자료 | 어떻게 썼나 |
+|---|---|
+| [Hugging Face 심층 강화학습 코스 한국어 번역 (위키독스)](https://wikidocs.net/book/18941) ([원본 코스](https://huggingface.co/learn/deep-rl-course)) | 강화학습 기본 루프, Q러닝, DQN, REINFORCE, A2C, PPO를 직관 위주로 쉽게 설명합니다. CS 285 개념이 잘 이해되지 않을 때 같이 읽었습니다. |
+
 ## 진행 상황
 
 | 과제 | 주제 | 상태 |
 |---|---|---|
 | [HW1](hw1/) | 모방학습: MSE와 flow matching으로 액션 청킹 (Push-T) | ✅ 완료 (2026-11-10) |
 | [HW2](hw2/) | 정책 경사: reward-to-go, 기준선, GAE | ✅ 완료 (2026-11-17) |
-| HW3 | Q러닝과 액터-크리틱: DQN, Double DQN, SAC | ⏳ 예정 |
+| HW3 | Q러닝과 액터-크리틱: DQN, Double DQN, SAC | 🔄 진행 중 (코드 완료, 실험 남음) |
 
 ## HW1: Push-T 모방학습
 

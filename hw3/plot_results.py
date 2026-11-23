@@ -3,7 +3,7 @@
 # ============================================================================
 # plot_results.py : HW3 그래프 그리기
 # ----------------------------------------------------------------------------
-# 역할 : exp/ 안의 log.csv를 읽어 평가 점수 곡선(필요하면 Q값 곡선도)을 그린다.
+# 역할 : exp/ 안의 log.csv를 읽어 평가 점수 곡선과 보조 곡선(Q값 또는 α)을 그린다.
 # 입력 : exp/<환경>_<이름>_sd1_<날짜>/log.csv  (같은 이름이 여러 번이면 가장 최근 것)
 # 출력 : plots/<그룹>.png
 # 실행 : uv run --with matplotlib python plot_results.py [cartpole ...]
@@ -26,6 +26,20 @@ GROUPS = {
     "lunarlander_target_period": (
         ["LunarLander-v2_dqn_tup100", "LunarLander-v2_dqn_tup300", "LunarLander-v2_dqn", "LunarLander-v2_dqn_tup3000"],
         "LunarLander-v2: target update period (100 / 300 / 1000 / 3000)", 200),
+    "halfcheetah": (["HalfCheetah-v4_sac"], "SAC on HalfCheetah-v4", 6000),
+    "halfcheetah_autotune": (
+        ["HalfCheetah-v4_sac", "HalfCheetah-v4_sac_autotune"], "HalfCheetah-v4: fixed vs auto-tuned temperature", 6000),
+    "hopper": (["Hopper-v4_sac_singleq", "Hopper-v4_sac_clipq"], "Hopper-v4: single-Q vs clipped double-Q", 1500),
+}
+
+# 오른쪽 그림 (열 이름, y축, 제목). 따로 없으면 Q값
+Q_PANEL = ("q_values", "Mean Q value (batch)", "Q values")
+PANELS = {"halfcheetah_autotune": ("temperature", "Temperature α", "Temperature")}
+
+# 목표가 그룹의 일부 실행에만 해당하면 점선에 이름을 붙임
+TARGET_LABELS = {
+    "halfcheetah_autotune": "target for fixed (6000)",
+    "hopper": "clipq target (1500)",
 }
 
 
@@ -51,19 +65,20 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     for group in sys.argv[1:] or list(GROUPS):
         prefixes, title, target = GROUPS[group]
-        fig, (ax, axq) = plt.subplots(1, 2, figsize=(11, 4))
+        column, ylabel, panel_title = PANELS.get(group, Q_PANEL)
+        fig, (ax, axr) = plt.subplots(1, 2, figsize=(11, 4))
         for prefix in prefixes:
             run = latest_run(prefix)
             xs, ys = read(run, "Eval_AverageReturn")
             ax.plot(xs, ys, label=prefix)
-            qx, qy = read(run, "q_values")
-            axq.plot(qx, qy, label=prefix)
+            rx, ry = read(run, column)
+            axr.plot(rx, ry, label=prefix)
             print(f"{prefix:30s} final {ys[-1]:7.1f}  best {max(ys):7.1f}  "
                   f"first step >= {target}: {next((int(x) for x, y in zip(xs, ys) if y >= target), '-')}")
-        ax.axhline(target, ls="--", lw=1, color="gray")  # PDF의 목표 점수
+        ax.axhline(target, ls="--", lw=1, color="gray", label=TARGET_LABELS.get(group))  # PDF의 목표 점수
         ax.set(xlabel="Environment steps", ylabel="Eval average return", title=title)
-        axq.set(xlabel="Environment steps", ylabel="Mean Q value (batch)", title="Q values")
-        for a in (ax, axq):
+        axr.set(xlabel="Environment steps", ylabel=ylabel, title=panel_title)
+        for a in (ax, axr):
             a.grid(alpha=0.3)
             a.legend()
         fig.tight_layout()

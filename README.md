@@ -70,13 +70,19 @@ I made them by asking an LLM (Claude and others) questions, then read and edited
 
 Like the study guide, these may contain errors.
 
+### Other references I studied with
+
+| Resource | How I used it |
+|---|---|
+| [Hugging Face Deep RL Course, Korean translation (WikiDocs)](https://wikidocs.net/book/18941) ([original course](https://huggingface.co/learn/deep-rl-course)) | Easy, intuition-first explanations of the RL loop, Q-learning, DQN, REINFORCE, A2C, and PPO. I read it alongside CS 285 when a concept did not click. |
+
 ## Progress
 
 | Assignment | Topic | Status |
 |---|---|---|
 | [HW1](hw1/) | Imitation learning: action chunking with MSE and flow matching (Push-T) | ✅ Done (2026-11-10) |
 | [HW2](hw2/) | Policy gradients: reward-to-go, baselines, GAE | ✅ Done (2026-11-17) |
-| HW3 | Q-learning and actor-critic: DQN, Double DQN, SAC | ⏳ Planned |
+| HW3 | Q-learning and actor-critic: DQN, Double DQN, SAC | 🔄 In progress (code done, runs remaining) |
 
 ## HW1: Imitation Learning on Push-T
 
