@@ -5,7 +5,7 @@
 # ----------------------------------------------------------------------------
 # 입력 : 저장소의 git log, hw2/exp·hw3/exp 의 log.csv (각 실행의 log.csv 만 읽음),
 #        hw3/videos/*.mp4, README.ko.md 에 적힌 HW1 점수
-# 출력 : --out 폴더 (기본 ~/portfolio_figures/강화학습_공부_CS285/그림) 에 01_*.png ~ 07_*.png
+# 출력 : --out 폴더 (기본 ~/portfolio_figures/3_강화학습_공부_CS285/그림) 에 01_*.png ~ 07_*.png
 # 실행 : 저장소 루트에서  hw3/.venv/bin/python study-guide/make_portfolio_figs.py
 #        (matplotlib, numpy, opencv 가 있는 파이썬이면 됨)
 # 특징 : 그림 하나가 실패해도 나머지는 계속 만든다. 마지막에 성공/실패 목록을 출력한다.
@@ -32,7 +32,7 @@ from matplotlib import font_manager  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_OUT = Path.home() / "portfolio_figures" / "강화학습_공부_CS285" / "그림"
+DEFAULT_OUT = Path.home() / "portfolio_figures" / "3_강화학습_공부_CS285" / "그림"
 
 # 색: 파랑 · 주황 · 회색 위주
 BLUE, ORANGE, GRAY = "#2a78d6", "#eb6834", "#8a8f98"
